@@ -45,7 +45,8 @@ h2{font:600 clamp(24px,6vw,36px)/1.25 Cinzel,serif;margin:10px 0 28px}
 #hero>div{position:relative;text-shadow:0 2px 18px #000}
 .onkar{font-size:60px;color:#f3dc8a;line-height:1.2}
 .fateh{font-size:clamp(15px,4.2vw,20px);color:#f3dc8a;line-height:1.9}
-.names{font:400 clamp(58px,16vw,112px)/1.12 'Great Vibes',cursive;color:#fff6dc}
+.names{font:400 clamp(58px,16vw,112px)/1.12 'Great Vibes',cursive;color:#fff6dc;margin-top:18px}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:45;background:linear-gradient(90deg,#9c7a3c,#f3dc8a);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 .names small{display:block;font-size:.5em;color:var(--gold)}
 
 /* invitation card */
@@ -57,6 +58,9 @@ h2{font:600 clamp(24px,6vw,36px)/1.25 Cinzel,serif;margin:10px 0 28px}
 .card .elders{font:700 17px/1.6 'Cormorant Garamond',serif;color:var(--gold-d);text-transform:uppercase;letter-spacing:.04em;font-style:normal;margin:6px 0}
 .card h3{font:700 clamp(34px,10vw,56px)/1.15 'Cormorant Garamond',serif;color:var(--maroon);font-variant:small-caps;letter-spacing:.03em;margin:14px 0 2px}
 .card .with{font:italic 600 28px 'Cormorant Garamond',serif;color:var(--gold-d)}
+
+.card p{text-wrap:balance}
+@media(max-width:420px){.card{padding-left:18px;padding-right:18px}.card p{font-size:17px}.card .elders{font-size:15px}}
 
 /* illustration */
 .scene{max-width:620px;margin:0 auto;border:2px solid #c9a457;outline:6px solid var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px #5a3a1a33;background:#fdf3e4}
@@ -108,6 +112,7 @@ footer{padding:56px 18px 90px;text-align:center}
   </div>
 </div>
 
+<div id="progress" aria-hidden="true"></div>
 <button id="music" aria-label="Play or pause music" aria-pressed="false">♪</button>
 
 <main>
@@ -119,7 +124,8 @@ footer{padding:56px 18px 90px;text-align:center}
     <div class="rule">✦</div>
     <p class="eyebrow">Cordially Inviting You</p>
     <h1 class="names">Gurjeet<small>&amp;</small>Sonam</h1>
-    <p class="cin" style="margin:14px 0 30px">Ring Ceremony<br>21 January 2027</p>
+    <p class="cin" style="margin:14px 0">Ring Ceremony<br>21 January 2027</p>
+    <p class="guest" data-guest></p>
     <a class="btn" href="#date">Reveal the Date</a>
   </div>
 </section>
@@ -340,7 +346,7 @@ $('music').onclick = () => setMusic(!playing);
 function openInvite() {
   $('intro').classList.add('open');
   document.body.classList.remove('locked');
-  setTimeout(() => $('intro').remove(), 1600);
+  setTimeout(() => $('intro')?.remove(), 1600);
 }
 $('openBtn').onclick = () => { openInvite(); setMusic(true); };
 
@@ -409,6 +415,12 @@ const place = 'Euphoria Mansion Banquet, 16 Shivaji Marg, New Moti Nagar, Najafg
 $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=20270121T060000Z/20270121T090000Z&location=' + encodeURIComponent(place);
 const esc = v => v.replace(/,/g, '\\,');
 $('ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//invite//EN', 'BEGIN:VEVENT', 'UID:ring-20270121@invite', 'DTSTAMP:20261130T000000Z', 'DTSTART:20270121T060000Z', 'DTEND:20270121T090000Z', 'SUMMARY:' + esc(title), 'LOCATION:' + esc(place), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
+
+// reading progress bar
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('progress').style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+}, { passive: true });
 
 // scroll reveal + petals
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), { threshold: .08 });
