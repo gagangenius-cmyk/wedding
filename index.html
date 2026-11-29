@@ -62,6 +62,51 @@ h2{font:600 clamp(24px,6vw,36px)/1.25 Cinzel,serif;margin:10px 0 28px}
 .card p{text-wrap:balance}
 @media(max-width:420px){.card{padding-left:18px;padding-right:18px}.card p{font-size:17px}.card .elders{font-size:15px}}
 
+/* itinerary */
+#events,#resort{background:#fff}
+.event{max-width:1040px;margin:0 auto 110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,418px);gap:90px;align-items:center;text-align:left}
+.event:last-child{margin-bottom:0}
+.event:nth-of-type(even){grid-template-columns:minmax(0,418px) minmax(0,1fr)}
+.event:nth-of-type(even) .art{order:-1}
+.art,.vpic{position:relative;background:#fdf3e4}
+.art{width:100%;max-width:418px;margin:0 auto;aspect-ratio:4/5;border:7px solid #fffdf8;border-radius:5px;box-shadow:0 24px 70px #0000001f}
+.art svg,.vpic svg,.art img,.vpic img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art img,.vpic img{object-fit:cover}
+.event .when{font:600 14px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:#a4586a}
+.event h3{font:600 clamp(23px,5.6vw,32px)/1.32 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:#23302c;margin:10px 0 22px}
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:#a8862f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pill,.tag{display:inline-flex;align-items:center;gap:8px;font:600 13px Cinzel,serif;color:#5a4a2a;border:1px solid #e8dcc0;border-radius:30px;padding:5px 15px;background:#fbf8f0}
+.tag{border-style:dashed;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d)}
+.row{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.45;color:#2b221c;margin-top:12px}
+.row .ico{margin-top:4px}
+.row i{font-style:normal;color:#8a8580}
+.label{display:flex;align-items:center;gap:10px;font:600 11px Cinzel,serif;letter-spacing:.24em;text-transform:uppercase;color:#8a6a32;margin:24px 0 8px}
+.label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d9c39a,transparent)}
+.sched{list-style:none}
+.sched li{position:relative;display:flex;align-items:center;gap:12px;padding:6px 0}
+.sched li+li::before{content:"";position:absolute;left:20px;top:-7px;height:14px;width:1px;background:var(--gold)}
+.sched .dot{width:41px;height:41px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;flex:none}
+.sched .dot .ico{width:21px;height:21px}
+.sched b{display:block;font:600 14px Cinzel,serif;text-transform:uppercase;color:#2b221c}
+.sched .time{display:inline-block;font:700 11px Cinzel,serif;color:#8b2635;background:#fbf8f0;border:1px solid #e8dcc0;border-radius:6px;padding:1px 9px;margin-bottom:3px}
+.dir{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font:700 12px Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#6b5528;background:#f6efe0;border:1px solid #e4d4ae;border-radius:30px;padding:11px 22px}
+.vcard{max-width:960px;margin:0 auto;background:#fbfaf5;border:1px solid #ece5d3;border-radius:28px;padding:48px;text-align:left;box-shadow:0 24px 70px #00000012}
+.vcard .when{font:700 12px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:#a4586a}
+.vcard h2{margin:8px 0 4px;color:#23302c;letter-spacing:.08em;text-transform:uppercase}
+.vcard .rule{justify-content:flex-start;margin:10px 0 24px}
+.vpic{aspect-ratio:2/1;border:1px solid #e8dcc0;border-radius:14px;overflow:hidden}
+.vinfo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-top:28px}
+.vinfo em{display:block;margin:8px 0 0 26px;font-size:16px;color:#8a8580}
+.travel{display:flex;flex-direction:column;gap:10px}
+.travel div{display:flex;gap:12px;align-items:center;background:#f6f1e3;border:1px solid #ebe1c8;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.35;color:#2b221c}
+.travel small{display:block;font:600 9px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:#8a8580}
+@media(max-width:800px){
+.event,.event:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:30px;margin-bottom:80px;text-align:center}
+.event .art{order:-1;max-width:360px}
+.event .row{justify-content:center}
+.sched{display:inline-block;text-align:left}
+.vcard{padding:26px 18px}.vpic{aspect-ratio:4/3}.vinfo{grid-template-columns:minmax(0,1fr);gap:20px}}
+
 /* illustration */
 .scene{max-width:620px;margin:0 auto;border:2px solid #c9a457;outline:6px solid var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px #5a3a1a33;background:#fdf3e4}
 .scene svg{display:block;width:100%;height:auto}
@@ -271,7 +316,173 @@ footer{padding:56px 18px 90px;text-align:center}
   </div>
 </section>
 
-<section class="light">
+<section class="light" id="events">
+  <p class="eyebrow">Ceremonies &amp; Itinerary</p>
+  <h2 style="margin-bottom:60px">The Auspicious Celebrations</h2>
+  <!-- PLACEHOLDERS: dates, times and venues of the first three events, plus every dress code and schedule, are dummy. Replace them and delete each "Tentative" tag.
+       PICTURES: put your own in an "events" folder as paath.jpg, mehendi.jpg, sangeet.jpg, ring.jpg (4:5 shape) and venue.jpg (2:1). They cover the drawings automatically. -->
+  <article class="event reveal">
+    <div>
+      <p class="when">Sunday, 17 January 2027</p>
+      <h3>Sukhmani Sahib Path &amp; Kirtan</h3>
+      <p><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2"/></svg>10:00 AM onwards</span> <span class="tag">Tentative</span></p>
+      <p class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/></svg><span>Sample Residence<i>, New Delhi</i></span></p>
+      <p class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/></svg><span><strong>Dress Code:</strong> <i>Traditional, heads covered</i></span></p>
+      <p class="label">Ceremony Schedule</p>
+      <ul class="sched">
+        <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/></svg></span><span><span class="time">10:00 AM</span><b>Path and Kirtan</b></span></li>
+        <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg></span><span><span class="time">Followed by</span><b>Langar</b></span></li>
+      </ul>
+      <div><a class="dir" href="#resort"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Get Directions</a></div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a canopied palki with a holy book and glowing lamps">
+        <rect width="320" height="400" fill="#fdf3e4"/>
+        <rect x="12" y="12" width="296" height="376" rx="6" fill="none" stroke="#c9a457" stroke-width="3"/>
+        <rect x="20" y="20" width="280" height="360" rx="4" fill="none" stroke="#c9a457"/>
+        <path d="M34 368V150C34 80 106 62 160 28C214 62 286 80 286 150V368Z" fill="#fffaf0" stroke="#c9a457" stroke-width="2"/>
+        <g fill="#e99aa6"><use href="#flower" x="38" y="150"/><use href="#flower" x="86" y="78"/><use href="#flower" x="160" y="32"/><use href="#flower" x="234" y="78"/><use href="#flower" x="282" y="150"/></g>
+        <text x="160" y="104" text-anchor="middle" font-size="44" fill="#c8981f" font-family="'Noto Serif Gurmukhi',serif">ੴ</text>
+        <path d="M92 178Q160 90 228 178Z" fill="#d4af37"/><path d="M88 178H232V192H88Z" fill="#9c7a3c"/>
+        <path d="M102 192V300M218 192V300" stroke="#c9a457" stroke-width="8"/>
+        <path d="M80 300H240L252 340H68Z" fill="#8b2635"/><path d="M80 308H240" stroke="#e6c46a" stroke-width="4"/>
+        <path d="M106 284Q132 262 160 278Q188 262 214 284V296Q188 278 160 292Q132 278 106 296Z" fill="#fff" stroke="#9c7a3c" stroke-width="2"/>
+        <g fill="#f0a028"><path class="spark" d="M62 318q10 14 0 22q-10-8 0-22Z"/><path class="spark" style="animation-delay:.7s" d="M258 318q10 14 0 22q-10-8 0-22Z"/></g>
+        <g fill="#9c7a3c"><path d="M48 342h28l-6 14H54ZM244 342h28l-6 14h-16Z"/></g>
+      </svg>
+      <img src="events/paath.jpg" alt="" onerror="this.remove()">
+    </div>
+  </article>
+  <article class="event reveal">
+    <div>
+      <p class="when">Tuesday, 19 January 2027</p>
+      <h3>Mehendi</h3>
+      <p><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2"/></svg>4:00 PM onwards</span> <span class="tag">Tentative</span></p>
+      <p class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/></svg><span>Sample Resort &amp; Spa<i>, Haryana</i></span></p>
+      <p class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/></svg><span><strong>Dress Code:</strong> <i>Shades of green</i></span></p>
+      <p class="label">Ceremony Schedule</p>
+      <ul class="sched">
+        <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5V4.5a1.5 1.5 0 0 1 3 0V11V6a1.5 1.5 0 0 1 3 0v8c0 5-3 7-6 7s-4-2-7-7c0-2 2-2 4 1"/></svg></span><span><span class="time">4:00 PM</span><b>Mehendi</b></span></li>
+        <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg></span><span><span class="time">7:00 PM</span><b>Dinner</b></span></li>
+      </ul>
+      <div><a class="dir" href="#resort"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Get Directions</a></div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a hand decorated with mehendi, wearing bangles">
+        <rect width="320" height="400" fill="#fdf3e4"/>
+        <rect x="12" y="12" width="296" height="376" rx="6" fill="none" stroke="#c9a457" stroke-width="3"/>
+        <rect x="20" y="20" width="280" height="360" rx="4" fill="none" stroke="#c9a457"/>
+        <path d="M34 368V150C34 80 106 62 160 28C214 62 286 80 286 150V368Z" fill="#fffaf0" stroke="#c9a457" stroke-width="2"/>
+        <g fill="#e99aa6"><use href="#flower" x="38" y="150"/><use href="#flower" x="86" y="78"/><use href="#flower" x="160" y="32"/><use href="#flower" x="234" y="78"/><use href="#flower" x="282" y="150"/></g>
+        <g fill="#e8b48c"><rect x="105" y="108" width="24" height="120" rx="12"/><rect x="133" y="88" width="24" height="140" rx="12"/><rect x="161" y="96" width="24" height="132" rx="12"/><rect x="189" y="124" width="22" height="110" rx="11"/><rect x="70" y="200" width="26" height="90" rx="13" transform="rotate(-36 83 245)"/><path d="M105 200H211V262Q206 306 186 322V372H128V322Q108 300 105 262Z"/></g>
+        <g fill="none" stroke="#7a3217" stroke-width="2.5"><circle cx="158" cy="256" r="30"/><circle cx="158" cy="256" r="18" stroke-dasharray="3 5"/><circle cx="158" cy="256" r="42" stroke-dasharray="1 8" stroke-linecap="round" stroke-width="5"/><path d="M117 130v60M145 112v78M173 118v72M200 144v48" stroke-dasharray="6 6"/></g>
+        <circle cx="158" cy="256" r="7" fill="#7a3217"/>
+        <g fill="none" stroke-width="7"><path d="M126 328H188" stroke="#b0293c"/><path d="M126 340H188" stroke="#d4af37"/><path d="M126 352H188" stroke="#3f7d5a"/><path d="M126 364H188" stroke="#b0293c"/></g>
+      </svg>
+      <img src="events/mehendi.jpg" alt="" onerror="this.remove()">
+    </div>
+  </article>
+  <article class="event reveal">
+    <div>
+      <p class="when">Wednesday, 20 January 2027</p>
+      <h3>Sangeet Evening</h3>
+      <p><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2"/></svg>7:00 PM onwards</span> <span class="tag">Tentative</span></p>
+      <p class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/></svg><span>Sample Resort &amp; Spa<i>, Haryana</i></span></p>
+      <p class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/></svg><span><strong>Dress Code:</strong> <i>Indo-western shimmer</i></span></p>
+      <p class="label">Ceremony Schedule</p>
+      <ul class="sched">
+        <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 10c-3-3-2-7 0-7s3 4 0 7M14 12c3-3 7-2 7 0s-4 3-7 0M12 14c3 3 2 7 0 7s-3-4 0-7M10 12c-3 3-7 2-7 0s4-3 7 0"/></svg></span><span><span class="time">7:00 PM</span><b>Welcome</b></span></li>
+        <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3a3 3 0 0 1 3 3M20 16a3 3 0 1 1-3-3a3 3 0 0 1 3 3"/></svg></span><span><span class="time">8:00 PM</span><b>Performances</b></span></li>
+        <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg></span><span><span class="time">10:00 PM</span><b>Dinner</b></span></li>
+      </ul>
+      <div><a class="dir" href="#resort"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Get Directions</a></div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a dhol drum with beating sticks and music notes">
+        <rect width="320" height="400" fill="#fdf3e4"/>
+        <rect x="12" y="12" width="296" height="376" rx="6" fill="none" stroke="#c9a457" stroke-width="3"/>
+        <rect x="20" y="20" width="280" height="360" rx="4" fill="none" stroke="#c9a457"/>
+        <path d="M34 368V150C34 80 106 62 160 28C214 62 286 80 286 150V368Z" fill="#fffaf0" stroke="#c9a457" stroke-width="2"/>
+        <g fill="#e99aa6"><use href="#flower" x="38" y="150"/><use href="#flower" x="86" y="78"/><use href="#flower" x="160" y="32"/><use href="#flower" x="234" y="78"/><use href="#flower" x="282" y="150"/></g>
+        <g fill="#8b2635" font-size="40"><text class="spark" x="76" y="140">♪</text><text class="spark" style="animation-delay:.6s" x="144" y="112">♫</text><text class="spark" style="animation-delay:1.2s" x="224" y="146">♪</text></g>
+        <path d="M92 196Q160 168 228 196V300Q160 328 92 300Z" fill="#b0293c"/>
+        <path d="M100 198L128 304L160 188L192 304L220 198" fill="none" stroke="#e6c46a" stroke-width="3"/>
+        <ellipse cx="92" cy="248" rx="20" ry="52" fill="#f6e3c0" stroke="#9c7a3c" stroke-width="5"/>
+        <ellipse cx="228" cy="248" rx="20" ry="52" fill="#f6e3c0" stroke="#9c7a3c" stroke-width="5"/>
+        <path d="M52 188L88 238M268 188L232 238" stroke="#7a5324" stroke-width="7" stroke-linecap="round"/>
+        <path d="M92 196Q160 130 228 196" fill="none" stroke="#f0a028" stroke-width="6"/>
+        <g fill="#f0a028"><circle cx="92" cy="340" r="9"/><circle cx="126" cy="352" r="9"/><circle cx="160" cy="356" r="9"/><circle cx="194" cy="352" r="9"/><circle cx="228" cy="340" r="9"/></g>
+      </svg>
+      <img src="events/sangeet.jpg" alt="" onerror="this.remove()">
+    </div>
+  </article>
+  <article class="event reveal">
+    <div>
+      <p class="when">Thursday, 21 January 2027</p>
+      <h3>Ring Ceremony</h3>
+      <p><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2"/></svg>11:30 AM onwards</span></p>
+      <p class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/></svg><span>Euphoria Mansion Banquet<i>, Delhi</i></span></p>
+      <p class="row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/></svg><span><strong>Dress Code:</strong> <i>Festive traditional</i></span></p>
+      <p class="label">Ceremony Schedule</p>
+      <ul class="sched">
+        <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M12 10c-3-3-2-7 0-7s3 4 0 7M14 12c3-3 7-2 7 0s-4 3-7 0M12 14c3 3 2 7 0 7s-3-4 0-7M10 12c-3 3-7 2-7 0s4-3 7 0"/></svg></span><span><span class="time">11:30 AM</span><b>Welcome of guests</b></span></li>
+        <li><span class="dot"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a6 6 0 1 0 0 12a6 6 0 1 0 0-12M15 9a6 6 0 1 0 0 12a6 6 0 1 0 0-12M10 5l2-3 2 3-2 2z"/></svg></span><span><span class="time">Followed by</span><b>Exchange of rings</b></span></li>
+      </ul>
+      <div><a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Euphoria+Mansion+Banquet,+16+Shivaji+Marg,+New+Delhi+110015" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Get Directions</a></div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: two interlinked gold rings with a sparkling diamond">
+        <rect width="320" height="400" fill="#fdf3e4"/>
+        <rect x="12" y="12" width="296" height="376" rx="6" fill="none" stroke="#c9a457" stroke-width="3"/>
+        <rect x="20" y="20" width="280" height="360" rx="4" fill="none" stroke="#c9a457"/>
+        <path d="M34 368V150C34 80 106 62 160 28C214 62 286 80 286 150V368Z" fill="#fffaf0" stroke="#c9a457" stroke-width="2"/>
+        <g fill="#e99aa6"><use href="#flower" x="38" y="150"/><use href="#flower" x="86" y="78"/><use href="#flower" x="160" y="32"/><use href="#flower" x="234" y="78"/><use href="#flower" x="282" y="150"/></g>
+        <circle cx="130" cy="250" r="62" fill="none" stroke="#c8981f" stroke-width="13"/>
+        <circle cx="194" cy="250" r="62" fill="none" stroke="#d4af37" stroke-width="13"/>
+        <path d="M110 170L122 152H142L154 170L132 194Z" fill="#fff" stroke="#9c7a3c" stroke-width="3"/>
+        <path d="M110 170H154M122 152L132 194L142 152" fill="none" stroke="#9c7a3c" stroke-width="1.5"/>
+        <g fill="#fff6c8" stroke="#d4af37"><use href="#star" class="spark" x="90" y="146"/><use href="#star" class="spark" style="animation-delay:.6s" x="228" y="166"/><use href="#star" class="spark" style="animation-delay:1.2s" x="170" y="122"/></g>
+      </svg>
+      <img src="events/ring.jpg" alt="" onerror="this.remove()">
+    </div>
+  </article>
+</section>
+
+<!-- PLACEHOLDER: this whole resort card is dummy content. -->
+<section class="light" id="resort">
+  <div class="vcard reveal">
+    <p class="when">Paath • Mehendi • Sangeet</p>
+    <h2>Sample Resort and Spa</h2>
+    <div class="rule">✦</div>
+    <div class="vpic">
+      <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a resort at sunset with gardens and a pool">
+        <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cbe8"/><stop offset=".55" stop-color="#f9d3c0"/><stop offset="1" stop-color="#fdf3e4"/></linearGradient></defs>
+        <rect width="800" height="400" fill="url(#dusk)"/>
+        <g fill="#fff" opacity=".55"><ellipse cx="170" cy="80" rx="120" ry="20"/><ellipse cx="560" cy="60" rx="150" ry="24"/><ellipse cx="650" cy="120" rx="90" ry="14"/></g>
+        <rect x="205" y="190" width="390" height="110" fill="#d9a27e"/><path d="M185 190H615L595 170H205Z" fill="#8f6a58"/><path d="M320 170Q400 90 480 170Z" fill="#e6c46a"/>
+        <g fill="#fff1b8"><rect x="232" y="232" width="26" height="52" rx="13"/><rect x="278" y="232" width="26" height="52" rx="13"/><rect x="324" y="232" width="26" height="52" rx="13"/><rect x="370" y="232" width="26" height="52" rx="13"/><rect x="416" y="232" width="26" height="52" rx="13"/><rect x="462" y="232" width="26" height="52" rx="13"/><rect x="508" y="232" width="26" height="52" rx="13"/><rect x="554" y="232" width="26" height="52" rx="13"/></g>
+        <g fill="#6f8f62"><circle cx="40" cy="285" r="46"/><circle cx="95" cy="300" r="34"/><circle cx="150" cy="318" r="24"/><circle cx="655" cy="312" r="26"/><circle cx="705" cy="296" r="38"/><circle cx="765" cy="282" r="50"/></g>
+        <rect y="300" width="800" height="100" fill="#a9bd8c"/>
+        <path d="M300 314H500L560 390H240Z" fill="#a8cfd6"/><path d="M340 340H460M320 366H480" stroke="#fff" stroke-width="3" opacity=".7"/>
+        <g fill="#e99aa6"><use href="#flower" x="60" y="370"/><use href="#flower" x="96" y="385"/><use href="#flower" x="730" y="372"/><use href="#flower" x="700" y="387"/></g>
+      </svg>
+      <img src="events/venue.jpg" alt="" onerror="this.remove()">
+    </div>
+    <div class="vinfo">
+      <div>
+        <p class="row" style="margin:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/></svg><span>Sample Road, Sample District, Haryana 000000</span></p>
+        <em>Our pre-wedding celebrations will be hosted here. Full venue details will follow.</em>
+        <p style="margin-top:18px"><span class="tag">Tentative</span></p>
+      </div>
+      <div class="travel">
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4l-8 8M21 4l-6 17-3-8-8-3zM4 20l3-3"/></svg><span><small>Airport</small>Indira Gandhi International Airport · about 00 km</span></div>
+        <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-5l2-5h14l2 5v5zM3 12h18M7 17v2M17 17v2"/></svg><span><small>Parking</small>On-site parking (to be confirmed)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light" style="padding-top:0">
   <p class="eyebrow">Ceremony Details</p>
   <h2>Join the Celebration</h2>
   <div class="panel reveal">
